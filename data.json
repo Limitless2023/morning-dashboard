@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-02-08T13:38:34.533975",
+  "date": "2026年02月08日",
+  "weekday": "周日",
+  "weather": {
+    "temp": "4",
+    "desc": "Sunny",
+    "humidity": "25",
+    "city": "Shanghai"
+  },
+  "quote": {
+    "text": "从'讲的人'变成'做的人'。",
+    "author": "今日思考"
+  },
+  "news": [
+    {
+      "source": "1",
+      "title": "Quoting Thomas Ptacek",
+      "url": "https://simonwillison.net/2026/Feb/8/thomas-ptacek/#atom-everything"
+    },
+    {
+      "source": "2",
+      "title": "The Scriptovision Super Micro Script video titler is almost a home computer",
+      "url": "https://oldvcr.blogspot.com/2026/02/the-scriptovision-super-micro-script.html"
+    },
+    {
+      "source": "3",
+      "title": "Large tech companies don't need heroes",
+      "url": "https://seangoedecke.com/heroism/"
+    }
+  ],
+  "market": [
+    {
+      "name": "BTC 2月跌破 $60k",
+      "value": "61%",
+      "direction": "down"
+    },
+    {
+      "name": "PLTR 跌到 $126",
+      "value": "60%",
+      "direction": "down"
+    },
+    {
+      "name": "2026 美国衰退",
+      "value": "27%",
+      "direction": "up"
+    }
+  ],
+  "todos": [
+    {
+      "text": "查看早安仪表盘",
+      "done": false
+    },
+    {
+      "text": "规划今日任务",
+      "done": false
+    },
+    {
+      "text": "享受周末",
+      "done": false
+    }
+  ],
+  "calendar": [
+    {
+      "time": "全天",
+      "title": "🎉 周末休息日"
+    }
+  ]
+}

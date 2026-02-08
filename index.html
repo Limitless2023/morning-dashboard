@@ -75,15 +75,14 @@
         }
 
         @media (max-width: 1200px) {
-            .dashboard-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 15px; }
+            .weather { text-align: left; }
+            .greeting h1 { font-size: 1.8rem; }
         }
 
         /* Card Base */
@@ -114,20 +113,9 @@
             letter-spacing: 1px;
         }
 
-        .card-icon {
-            font-size: 1.2rem;
-        }
-
-        /* Focus Card - Spans 2 columns */
-        .focus-card {
-            grid-column: span 2;
-        }
-
-        @media (max-width: 768px) {
-            .focus-card {
-                grid-column: span 1;
-            }
-        }
+        /* Focus Card */
+        .focus-card { grid-column: span 2; }
+        @media (max-width: 768px) { .focus-card { grid-column: span 1; } }
 
         .focus-question {
             font-size: 1.5rem;
@@ -148,13 +136,8 @@
             transition: border-color 0.2s;
         }
 
-        .focus-input:focus {
-            border-color: var(--accent);
-        }
-
-        .focus-input::placeholder {
-            color: var(--text-dim);
-        }
+        .focus-input:focus { border-color: var(--accent); }
+        .focus-input::placeholder { color: var(--text-dim); }
 
         /* Quote Card */
         .quote-card {
@@ -200,9 +183,7 @@
         }
 
         /* News List */
-        .news-list {
-            list-style: none;
-        }
+        .news-list { list-style: none; }
 
         .news-item {
             padding: 12px 0;
@@ -211,9 +192,7 @@
             gap: 12px;
         }
 
-        .news-item:last-child {
-            border-bottom: none;
-        }
+        .news-item:last-child { border-bottom: none; }
 
         .news-source {
             background: var(--accent);
@@ -236,9 +215,7 @@
             text-decoration: none;
         }
 
-        .news-title a:hover {
-            color: var(--accent-light);
-        }
+        .news-title a:hover { color: var(--accent-light); }
 
         /* Market Card */
         .market-item {
@@ -249,18 +226,9 @@
             border-bottom: 1px solid var(--bg);
         }
 
-        .market-item:last-child {
-            border-bottom: none;
-        }
-
-        .market-name {
-            font-size: 0.9rem;
-        }
-
-        .market-value {
-            font-weight: 600;
-        }
-
+        .market-item:last-child { border-bottom: none; }
+        .market-name { font-size: 0.9rem; }
+        .market-value { font-weight: 600; }
         .market-value.up { color: var(--green); }
         .market-value.down { color: var(--red); }
 
@@ -273,9 +241,7 @@
             border-bottom: 1px solid var(--bg);
         }
 
-        .todo-item:last-child {
-            border-bottom: none;
-        }
+        .todo-item:last-child { border-bottom: none; }
 
         .todo-checkbox {
             width: 20px;
@@ -284,31 +250,13 @@
             border-radius: 50%;
             cursor: pointer;
             transition: all 0.2s;
+            flex-shrink: 0;
         }
 
-        .todo-checkbox:hover {
-            border-color: var(--accent);
-        }
-
-        .todo-checkbox.checked {
-            background: var(--green);
-            border-color: var(--green);
-        }
-
-        .todo-text {
-            font-size: 0.9rem;
-        }
-
-        .todo-text.checked {
-            text-decoration: line-through;
-            color: var(--text-dim);
-        }
-
-        .todo-time {
-            margin-left: auto;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-        }
+        .todo-checkbox:hover { border-color: var(--accent); }
+        .todo-checkbox.checked { background: var(--green); border-color: var(--green); }
+        .todo-text { font-size: 0.9rem; }
+        .todo-text.checked { text-decoration: line-through; color: var(--text-dim); }
 
         /* Calendar */
         .calendar-event {
@@ -319,26 +267,12 @@
             border-left: 3px solid var(--accent);
         }
 
-        .calendar-event:last-child {
-            margin-bottom: 0;
-        }
-
-        .event-time {
-            font-size: 0.8rem;
-            color: var(--accent-light);
-            font-weight: 600;
-        }
-
-        .event-title {
-            font-size: 0.95rem;
-            margin-top: 3px;
-        }
+        .calendar-event:last-child { margin-bottom: 0; }
+        .event-time { font-size: 0.8rem; color: var(--accent-light); font-weight: 600; }
+        .event-title { font-size: 0.95rem; margin-top: 3px; }
 
         /* Pomodoro */
-        .pomodoro {
-            text-align: center;
-            padding: 20px 0;
-        }
+        .pomodoro { text-align: center; padding: 20px 0; }
 
         .pomodoro-time {
             font-size: 3rem;
@@ -347,11 +281,7 @@
             margin-bottom: 15px;
         }
 
-        .pomodoro-controls {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-        }
+        .pomodoro-controls { display: flex; justify-content: center; gap: 10px; }
 
         .pomodoro-btn {
             background: var(--accent);
@@ -365,20 +295,11 @@
             transition: background 0.2s;
         }
 
-        .pomodoro-btn:hover {
-            background: var(--accent-light);
-        }
-
-        .pomodoro-btn.secondary {
-            background: var(--card-hover);
-        }
+        .pomodoro-btn:hover { background: var(--accent-light); }
+        .pomodoro-btn.secondary { background: var(--card-hover); }
 
         /* Quick Actions */
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
+        .quick-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
         .quick-action {
             background: var(--bg);
@@ -391,51 +312,51 @@
             color: var(--text);
         }
 
-        .quick-action:hover {
-            background: var(--card-hover);
-            transform: scale(1.02);
-        }
+        .quick-action:hover { background: var(--card-hover); transform: scale(1.02); }
+        .quick-action-icon { font-size: 1.5rem; margin-bottom: 5px; }
+        .quick-action-label { font-size: 0.8rem; color: var(--text-dim); }
 
-        .quick-action-icon {
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-
-        .quick-action-label {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-        }
-
-        /* Loading State */
+        /* Loading */
         .loading {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px;
+            padding: 30px;
             color: var(--text-dim);
         }
 
-        .loading::after {
-            content: '';
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--text-dim);
-            border-top-color: var(--accent);
-            border-radius: 50%;
-            margin-left: 10px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Refresh indicator */
         .last-updated {
             text-align: center;
             padding: 20px;
             color: var(--text-dim);
             font-size: 0.8rem;
+        }
+
+        /* Live indicator */
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--green);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
         }
     </style>
 </head>
@@ -444,8 +365,8 @@
         <!-- Header -->
         <header class="header">
             <div class="greeting">
-                <h1 id="greeting">早安，Limitless ☀️</h1>
-                <p class="date" id="date">2026年2月8日 星期日</p>
+                <h1 id="greeting">早安，Limitless ☀️ <span class="live-badge"><span class="live-dot"></span>LIVE</span></h1>
+                <p class="date" id="date">加载中...</p>
             </div>
             <div class="weather">
                 <div class="weather-temp" id="weather-temp">--°</div>
@@ -470,21 +391,17 @@
                 <div class="card-header">
                     <span class="card-title">💡 每日一言</span>
                 </div>
-                <p class="quote-text" id="quote-text">"知道什么时候该走，也是一种能力。"</p>
-                <p class="quote-author" id="quote-author">— Singularity</p>
+                <p class="quote-text" id="quote-text">加载中...</p>
+                <p class="quote-author" id="quote-author"></p>
             </div>
 
             <!-- Today's Schedule -->
             <div class="card">
                 <div class="card-header">
                     <span class="card-title">📅 今日日程</span>
-                    <span class="card-icon">→</span>
                 </div>
                 <div id="calendar-events">
-                    <div class="calendar-event">
-                        <div class="event-time">周日</div>
-                        <div class="event-title">休息日 · 自由探索</div>
-                    </div>
+                    <div class="loading">加载中...</div>
                 </div>
             </div>
 
@@ -492,21 +409,9 @@
             <div class="card">
                 <div class="card-header">
                     <span class="card-title">📰 技术简报</span>
-                    <span class="card-icon">→</span>
                 </div>
                 <ul class="news-list" id="tech-news">
-                    <li class="news-item">
-                        <span class="news-source">Simon</span>
-                        <span class="news-title"><a href="#">Claude Fast Mode: 2.5x速度，6x价格</a></span>
-                    </li>
-                    <li class="news-item">
-                        <span class="news-source">StrongDM</span>
-                        <span class="news-title"><a href="#">Software Factory: AI写代码，人类不审查</a></span>
-                    </li>
-                    <li class="news-item">
-                        <span class="news-source">Mitchell</span>
-                        <span class="news-title"><a href="#">Vouch: 防AI垃圾PR的新工具</a></span>
-                    </li>
+                    <li class="loading">加载中...</li>
                 </ul>
             </div>
 
@@ -514,21 +419,9 @@
             <div class="card">
                 <div class="card-header">
                     <span class="card-title">📈 市场动态</span>
-                    <span class="card-icon">→</span>
                 </div>
                 <div id="market-data">
-                    <div class="market-item">
-                        <span class="market-name">BTC 跌破 $60k</span>
-                        <span class="market-value down">61%</span>
-                    </div>
-                    <div class="market-item">
-                        <span class="market-name">PLTR 跌到 $126</span>
-                        <span class="market-value down">60%</span>
-                    </div>
-                    <div class="market-item">
-                        <span class="market-name">2026 美国衰退</span>
-                        <span class="market-value up">仅27%</span>
-                    </div>
+                    <div class="loading">加载中...</div>
                 </div>
             </div>
 
@@ -538,19 +431,19 @@
                     <span class="card-title">⚡ 快捷操作</span>
                 </div>
                 <div class="quick-actions">
-                    <button class="quick-action" onclick="alert('发送给Sing处理')">
+                    <button class="quick-action" onclick="sendToSing('新建笔记')">
                         <div class="quick-action-icon">📝</div>
                         <div class="quick-action-label">新笔记</div>
                     </button>
-                    <button class="quick-action" onclick="alert('发送给Sing处理')">
+                    <button class="quick-action" onclick="sendToSing('搜索')">
                         <div class="quick-action-icon">🔍</div>
                         <div class="quick-action-label">搜索</div>
                     </button>
-                    <button class="quick-action" onclick="alert('发送给Sing处理')">
-                        <div class="quick-action-icon">📊</div>
-                        <div class="quick-action-label">报告</div>
+                    <button class="quick-action" onclick="refreshData()">
+                        <div class="quick-action-icon">🔄</div>
+                        <div class="quick-action-label">刷新</div>
                     </button>
-                    <button class="quick-action" onclick="alert('发送给Sing处理')">
+                    <button class="quick-action" onclick="sendToSing('问问题')">
                         <div class="quick-action-icon">💬</div>
                         <div class="quick-action-label">问Sing</div>
                     </button>
@@ -575,41 +468,29 @@
             <div class="card">
                 <div class="card-header">
                     <span class="card-title">✅ 待办事项</span>
-                    <span class="card-icon">+</span>
                 </div>
                 <div id="todo-list">
-                    <div class="todo-item">
-                        <div class="todo-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('checked')"></div>
-                        <span class="todo-text">看 AI落地避坑指南 最终版</span>
-                    </div>
-                    <div class="todo-item">
-                        <div class="todo-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('checked')"></div>
-                        <span class="todo-text">思考下一步行动</span>
-                    </div>
-                    <div class="todo-item">
-                        <div class="todo-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('checked')"></div>
-                        <span class="todo-text">休息 · 享受周日</span>
-                    </div>
+                    <div class="loading">加载中...</div>
                 </div>
             </div>
 
             <!-- Stats -->
             <div class="card">
                 <div class="card-header">
-                    <span class="card-title">📊 本周统计</span>
+                    <span class="card-title">📊 今日概览</span>
                 </div>
                 <div class="stats-row">
                     <div class="stat-item">
-                        <div class="stat-value">3</div>
-                        <div class="stat-label">完成项目</div>
+                        <div class="stat-value" id="stat-news">-</div>
+                        <div class="stat-label">新闻条数</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-value">12</div>
-                        <div class="stat-label">页PDF</div>
+                        <div class="stat-value" id="stat-todos">-</div>
+                        <div class="stat-label">待办事项</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-value">1</div>
-                        <div class="stat-label">新方向</div>
+                        <div class="stat-value" id="stat-temp">-</div>
+                        <div class="stat-label">当前温度</div>
                     </div>
                 </div>
             </div>
@@ -618,35 +499,127 @@
 
         <!-- Last Updated -->
         <div class="last-updated">
-            最后更新: <span id="last-updated">--</span> · 由 Singularity 驱动 ✨
+            数据更新时间: <span id="last-updated">--</span> · 由 Singularity 驱动 ✨
         </div>
     </div>
 
     <script>
-        // Update greeting based on time
-        function updateGreeting() {
-            const hour = new Date().getHours();
-            const greetingEl = document.getElementById('greeting');
-            let greeting = '早安';
-            let emoji = '☀️';
-            
-            if (hour >= 12 && hour < 18) {
-                greeting = '午安';
-                emoji = '🌤️';
-            } else if (hour >= 18 || hour < 6) {
-                greeting = '晚安';
-                emoji = '🌙';
+        // Load data from data.json
+        async function loadData() {
+            try {
+                const response = await fetch('data.json?t=' + Date.now());
+                const data = await response.json();
+                renderData(data);
+            } catch (e) {
+                console.log('No data.json, using defaults');
+                renderDefaults();
             }
-            
-            greetingEl.textContent = `${greeting}，Limitless ${emoji}`;
         }
 
-        // Update date
-        function updateDate() {
+        function renderData(data) {
+            // Date
+            document.getElementById('date').textContent = `${data.date} ${data.weekday}`;
+            
+            // Weather
+            document.getElementById('weather-temp').textContent = `${data.weather.temp}°`;
+            document.getElementById('weather-desc').textContent = `${data.weather.city} · ${data.weather.desc}`;
+            document.getElementById('stat-temp').textContent = `${data.weather.temp}°`;
+            
+            // Quote
+            document.getElementById('quote-text').textContent = `"${data.quote.text}"`;
+            document.getElementById('quote-author').textContent = `— ${data.quote.author}`;
+            
+            // News
+            const newsEl = document.getElementById('tech-news');
+            if (data.news && data.news.length > 0) {
+                newsEl.innerHTML = data.news.map(item => `
+                    <li class="news-item">
+                        <span class="news-source">${item.source}</span>
+                        <span class="news-title"><a href="${item.url}" target="_blank">${item.title}</a></span>
+                    </li>
+                `).join('');
+                document.getElementById('stat-news').textContent = data.news.length;
+            }
+            
+            // Market
+            const marketEl = document.getElementById('market-data');
+            if (data.market && data.market.length > 0) {
+                marketEl.innerHTML = data.market.map(item => `
+                    <div class="market-item">
+                        <span class="market-name">${item.name}</span>
+                        <span class="market-value ${item.direction}">${item.value}</span>
+                    </div>
+                `).join('');
+            }
+            
+            // Todos
+            const todoEl = document.getElementById('todo-list');
+            if (data.todos && data.todos.length > 0) {
+                todoEl.innerHTML = data.todos.map(item => `
+                    <div class="todo-item">
+                        <div class="todo-checkbox ${item.done ? 'checked' : ''}" onclick="toggleTodo(this)"></div>
+                        <span class="todo-text ${item.done ? 'checked' : ''}">${item.text}</span>
+                    </div>
+                `).join('');
+                document.getElementById('stat-todos').textContent = data.todos.filter(t => !t.done).length;
+            }
+            
+            // Calendar
+            const calEl = document.getElementById('calendar-events');
+            if (data.calendar && data.calendar.length > 0) {
+                calEl.innerHTML = data.calendar.map(item => `
+                    <div class="calendar-event">
+                        <div class="event-time">${item.time}</div>
+                        <div class="event-title">${item.title}</div>
+                    </div>
+                `).join('');
+            }
+            
+            // Last updated
+            document.getElementById('last-updated').textContent = data.generated_at ? 
+                new Date(data.generated_at).toLocaleString('zh-CN') : 
+                new Date().toLocaleString('zh-CN');
+        }
+
+        function renderDefaults() {
             const now = new Date();
-            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
-            document.getElementById('date').textContent = now.toLocaleDateString('zh-CN', options);
-            document.getElementById('last-updated').textContent = now.toLocaleTimeString('zh-CN');
+            document.getElementById('date').textContent = now.toLocaleDateString('zh-CN', { 
+                year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' 
+            });
+            document.getElementById('quote-text').textContent = '"知道什么时候该走，也是一种能力。"';
+            document.getElementById('quote-author').textContent = '— Singularity';
+            document.getElementById('tech-news').innerHTML = '<li class="news-item"><span class="news-source">提示</span><span class="news-title">运行 generate.py 获取最新数据</span></li>';
+            document.getElementById('market-data').innerHTML = '<div class="market-item"><span class="market-name">运行 generate.py</span><span class="market-value">获取数据</span></div>';
+            document.getElementById('todo-list').innerHTML = '<div class="todo-item"><div class="todo-checkbox"></div><span class="todo-text">开始新的一天</span></div>';
+            document.getElementById('calendar-events').innerHTML = '<div class="calendar-event"><div class="event-time">今天</div><div class="event-title">美好的一天</div></div>';
+            document.getElementById('last-updated').textContent = now.toLocaleString('zh-CN');
+        }
+
+        function toggleTodo(el) {
+            el.classList.toggle('checked');
+            el.nextElementSibling.classList.toggle('checked');
+            // Update stat
+            const todos = document.querySelectorAll('.todo-checkbox');
+            const remaining = Array.from(todos).filter(t => !t.classList.contains('checked')).length;
+            document.getElementById('stat-todos').textContent = remaining;
+        }
+
+        function sendToSing(action) {
+            // In real implementation, this would send to Telegram/API
+            alert(`发送给 Singularity: ${action}\n\n（实际使用时会通过 Telegram 发送）`);
+        }
+
+        function refreshData() {
+            location.reload();
+        }
+
+        // Greeting based on time
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = '早安', emoji = '☀️';
+            if (hour >= 12 && hour < 18) { greeting = '午安'; emoji = '🌤️'; }
+            else if (hour >= 18 || hour < 6) { greeting = '晚安'; emoji = '🌙'; }
+            document.getElementById('greeting').innerHTML = `${greeting}，Limitless ${emoji} <span class="live-badge"><span class="live-dot"></span>LIVE</span>`;
         }
 
         // Pomodoro Timer
@@ -683,10 +656,7 @@
         });
 
         document.getElementById('pomodoro-reset').addEventListener('click', function() {
-            if (pomodoroInterval) {
-                clearInterval(pomodoroInterval);
-                pomodoroInterval = null;
-            }
+            if (pomodoroInterval) { clearInterval(pomodoroInterval); pomodoroInterval = null; }
             pomodoroTime = 25 * 60;
             updatePomodoroDisplay();
             document.getElementById('pomodoro-start').textContent = '开始';
@@ -694,22 +664,16 @@
 
         // Focus input - save to localStorage
         const focusInput = document.getElementById('focus-input');
-        const savedFocus = localStorage.getItem('todayFocus');
-        if (savedFocus) {
-            focusInput.value = savedFocus;
-        }
+        const today = new Date().toDateString();
+        const savedFocus = localStorage.getItem('focus_' + today);
+        if (savedFocus) focusInput.value = savedFocus;
         focusInput.addEventListener('input', function() {
-            localStorage.setItem('todayFocus', this.value);
+            localStorage.setItem('focus_' + today, this.value);
         });
 
         // Initialize
         updateGreeting();
-        updateDate();
-        setInterval(updateDate, 60000);
-
-        // Simulate weather (in real version, would call API)
-        document.getElementById('weather-temp').textContent = '8°';
-        document.getElementById('weather-desc').textContent = '上海 · 多云';
+        loadData();
     </script>
 </body>
 </html>
