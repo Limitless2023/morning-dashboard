@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>早安仪表盘 | Morning Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --card-hover: #334155;
+            --accent: #3b82f6;
+            --accent-light: #60a5fa;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--card);
+        }
+
+        .greeting h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .greeting .date {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        .weather {
+            text-align: right;
+        }
+
+        .weather-temp {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .weather-desc {
+            color: var(--text-dim);
+        }
+
+        /* Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card Base */
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Focus Card - Spans 2 columns */
+        .focus-card {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .focus-card {
+                grid-column: span 1;
+            }
+        }
+
+        .focus-question {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--text-dim);
+            margin-bottom: 15px;
+        }
+
+        .focus-input {
+            width: 100%;
+            background: var(--bg);
+            border: 2px solid var(--card-hover);
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .focus-input:focus {
+            border-color: var(--accent);
+        }
+
+        .focus-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        /* Quote Card */
+        .quote-card {
+            background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        /* News List */
+        .news-list {
+            list-style: none;
+        }
+
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg);
+            display: flex;
+            gap: 12px;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-source {
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            white-space: nowrap;
+            height: fit-content;
+        }
+
+        .news-title {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .news-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .news-title a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Market Card */
+        .market-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg);
+        }
+
+        .market-item:last-child {
+            border-bottom: none;
+        }
+
+        .market-name {
+            font-size: 0.9rem;
+        }
+
+        .market-value {
+            font-weight: 600;
+        }
+
+        .market-value.up { color: var(--green); }
+        .market-value.down { color: var(--red); }
+
+        /* Todo List */
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bg);
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .todo-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-dim);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .todo-checkbox:hover {
+            border-color: var(--accent);
+        }
+
+        .todo-checkbox.checked {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .todo-text {
+            font-size: 0.9rem;
+        }
+
+        .todo-text.checked {
+            text-decoration: line-through;
+            color: var(--text-dim);
+        }
+
+        .todo-time {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* Calendar */
+        .calendar-event {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .calendar-event:last-child {
+            margin-bottom: 0;
+        }
+
+        .event-time {
+            font-size: 0.8rem;
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .event-title {
+            font-size: 0.95rem;
+            margin-top: 3px;
+        }
+
+        /* Pomodoro */
+        .pomodoro {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .pomodoro-time {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            margin-bottom: 15px;
+        }
+
+        .pomodoro-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pomodoro-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .pomodoro-btn:hover {
+            background: var(--accent-light);
+        }
+
+        .pomodoro-btn.secondary {
+            background: var(--card-hover);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .quick-action {
+            background: var(--bg);
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+
+        .quick-action:hover {
+            background: var(--card-hover);
+            transform: scale(1.02);
+        }
+
+        .quick-action-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .quick-action-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--text-dim);
+        }
+
+        .loading::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-dim);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Refresh indicator */
+        .last-updated {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="greeting">
+                <h1 id="greeting">早安，Limitless ☀️</h1>
+                <p class="date" id="date">2026年2月8日 星期日</p>
+            </div>
+            <div class="weather">
+                <div class="weather-temp" id="weather-temp">--°</div>
+                <div class="weather-desc" id="weather-desc">加载中...</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Focus Card -->
+            <div class="card focus-card">
+                <div class="card-header">
+                    <span class="card-title">🎯 今日聚焦</span>
+                </div>
+                <p class="focus-question">今天最重要的一件事是什么？</p>
+                <input type="text" class="focus-input" id="focus-input" placeholder="输入你的核心目标...">
+            </div>
+
+            <!-- Quote Card -->
+            <div class="card quote-card">
+                <div class="card-header">
+                    <span class="card-title">💡 每日一言</span>
+                </div>
+                <p class="quote-text" id="quote-text">"知道什么时候该走，也是一种能力。"</p>
+                <p class="quote-author" id="quote-author">— Singularity</p>
+            </div>
+
+            <!-- Today's Schedule -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📅 今日日程</span>
+                    <span class="card-icon">→</span>
+                </div>
+                <div id="calendar-events">
+                    <div class="calendar-event">
+                        <div class="event-time">周日</div>
+                        <div class="event-title">休息日 · 自由探索</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech News -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📰 技术简报</span>
+                    <span class="card-icon">→</span>
+                </div>
+                <ul class="news-list" id="tech-news">
+                    <li class="news-item">
+                        <span class="news-source">Simon</span>
+                        <span class="news-title"><a href="#">Claude Fast Mode: 2.5x速度，6x价格</a></span>
+                    </li>
+                    <li class="news-item">
+                        <span class="news-source">StrongDM</span>
+                        <span class="news-title"><a href="#">Software Factory: AI写代码，人类不审查</a></span>
+                    </li>
+                    <li class="news-item">
+                        <span class="news-source">Mitchell</span>
+                        <span class="news-title"><a href="#">Vouch: 防AI垃圾PR的新工具</a></span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Market Watch -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📈 市场动态</span>
+                    <span class="card-icon">→</span>
+                </div>
+                <div id="market-data">
+                    <div class="market-item">
+                        <span class="market-name">BTC 跌破 $60k</span>
+                        <span class="market-value down">61%</span>
+                    </div>
+                    <div class="market-item">
+                        <span class="market-name">PLTR 跌到 $126</span>
+                        <span class="market-value down">60%</span>
+                    </div>
+                    <div class="market-item">
+                        <span class="market-name">2026 美国衰退</span>
+                        <span class="market-value up">仅27%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">⚡ 快捷操作</span>
+                </div>
+                <div class="quick-actions">
+                    <button class="quick-action" onclick="alert('发送给Sing处理')">
+                        <div class="quick-action-icon">📝</div>
+                        <div class="quick-action-label">新笔记</div>
+                    </button>
+                    <button class="quick-action" onclick="alert('发送给Sing处理')">
+                        <div class="quick-action-icon">🔍</div>
+                        <div class="quick-action-label">搜索</div>
+                    </button>
+                    <button class="quick-action" onclick="alert('发送给Sing处理')">
+                        <div class="quick-action-icon">📊</div>
+                        <div class="quick-action-label">报告</div>
+                    </button>
+                    <button class="quick-action" onclick="alert('发送给Sing处理')">
+                        <div class="quick-action-icon">💬</div>
+                        <div class="quick-action-label">问Sing</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pomodoro Timer -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🍅 番茄钟</span>
+                </div>
+                <div class="pomodoro">
+                    <div class="pomodoro-time" id="pomodoro-time">25:00</div>
+                    <div class="pomodoro-controls">
+                        <button class="pomodoro-btn" id="pomodoro-start">开始</button>
+                        <button class="pomodoro-btn secondary" id="pomodoro-reset">重置</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Todo List -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">✅ 待办事项</span>
+                    <span class="card-icon">+</span>
+                </div>
+                <div id="todo-list">
+                    <div class="todo-item">
+                        <div class="todo-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('checked')"></div>
+                        <span class="todo-text">看 AI落地避坑指南 最终版</span>
+                    </div>
+                    <div class="todo-item">
+                        <div class="todo-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('checked')"></div>
+                        <span class="todo-text">思考下一步行动</span>
+                    </div>
+                    <div class="todo-item">
+                        <div class="todo-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('checked')"></div>
+                        <span class="todo-text">休息 · 享受周日</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📊 本周统计</span>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">完成项目</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">页PDF</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">1</div>
+                        <div class="stat-label">新方向</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Last Updated -->
+        <div class="last-updated">
+            最后更新: <span id="last-updated">--</span> · 由 Singularity 驱动 ✨
+        </div>
+    </div>
+
+    <script>
+        // Update greeting based on time
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const greetingEl = document.getElementById('greeting');
+            let greeting = '早安';
+            let emoji = '☀️';
+            
+            if (hour >= 12 && hour < 18) {
+                greeting = '午安';
+                emoji = '🌤️';
+            } else if (hour >= 18 || hour < 6) {
+                greeting = '晚安';
+                emoji = '🌙';
+            }
+            
+            greetingEl.textContent = `${greeting}，Limitless ${emoji}`;
+        }
+
+        // Update date
+        function updateDate() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('date').textContent = now.toLocaleDateString('zh-CN', options);
+            document.getElementById('last-updated').textContent = now.toLocaleTimeString('zh-CN');
+        }
+
+        // Pomodoro Timer
+        let pomodoroTime = 25 * 60;
+        let pomodoroInterval = null;
+        
+        function updatePomodoroDisplay() {
+            const mins = Math.floor(pomodoroTime / 60);
+            const secs = pomodoroTime % 60;
+            document.getElementById('pomodoro-time').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        document.getElementById('pomodoro-start').addEventListener('click', function() {
+            if (pomodoroInterval) {
+                clearInterval(pomodoroInterval);
+                pomodoroInterval = null;
+                this.textContent = '开始';
+            } else {
+                pomodoroInterval = setInterval(() => {
+                    pomodoroTime--;
+                    updatePomodoroDisplay();
+                    if (pomodoroTime <= 0) {
+                        clearInterval(pomodoroInterval);
+                        pomodoroInterval = null;
+                        alert('🍅 番茄钟完成！休息一下吧～');
+                        pomodoroTime = 25 * 60;
+                        updatePomodoroDisplay();
+                        document.getElementById('pomodoro-start').textContent = '开始';
+                    }
+                }, 1000);
+                this.textContent = '暂停';
+            }
+        });
+
+        document.getElementById('pomodoro-reset').addEventListener('click', function() {
+            if (pomodoroInterval) {
+                clearInterval(pomodoroInterval);
+                pomodoroInterval = null;
+            }
+            pomodoroTime = 25 * 60;
+            updatePomodoroDisplay();
+            document.getElementById('pomodoro-start').textContent = '开始';
+        });
+
+        // Focus input - save to localStorage
+        const focusInput = document.getElementById('focus-input');
+        const savedFocus = localStorage.getItem('todayFocus');
+        if (savedFocus) {
+            focusInput.value = savedFocus;
+        }
+        focusInput.addEventListener('input', function() {
+            localStorage.setItem('todayFocus', this.value);
+        });
+
+        // Initialize
+        updateGreeting();
+        updateDate();
+        setInterval(updateDate, 60000);
+
+        // Simulate weather (in real version, would call API)
+        document.getElementById('weather-temp').textContent = '8°';
+        document.getElementById('weather-desc').textContent = '上海 · 多云';
+    </script>
+</body>
+</html>
